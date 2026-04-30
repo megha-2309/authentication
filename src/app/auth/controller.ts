@@ -4,6 +4,7 @@ import { signinPayloadModel, signupPayloadModel } from './models'
 import { usersTable } from '../../db/schema'
 import { db } from '../../db'
 import { eq } from 'drizzle-orm'
+import { createUserToken } from '../utils/token'
 
 
 class AuthenticationController{
@@ -48,7 +49,12 @@ class AuthenticationController{
          if(userSelect.password !==hash) return res.status(400).json({message : 'email or password is incorrect'})
 
          //todo token banao
-      return res.json({message : 'signin success' ,data:{token:1}})
+
+
+          const token = createUserToken({id:userSelect.id})
+
+
+      return res.json({message : 'signin success' ,data:{token}})
       }
 }
 
